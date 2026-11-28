@@ -2,6 +2,8 @@
 
 Interest Rate since 1694 from Bank of England.
 
+The data is updated monthly by a scheduled GitHub Actions job.
+
 ## Data
 
 Data comes from the Bank of England Website www.bankofengland.co.uk.

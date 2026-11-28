@@ -59,6 +59,7 @@ jobs:
         git diff --quiet && echo "No changes to commit" || (
           git add data archive &&
           git commit -m "${{ env.CI_COMMIT_MESSAGE }}" &&
+          git pull --rebase origin main &&
           git push origin main
         )
       env:
