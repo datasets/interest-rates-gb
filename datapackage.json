@@ -69,7 +69,6 @@
             "x": "date",
             "y": "rate",
             "stroke": "#111827",
-            "curve": "step-after",
             "sort": "date",
             "tip": true
           },
@@ -102,8 +101,8 @@
             "y": "v",
             "text": "label",
             "textAnchor": "end",
-            "dx": -6,
-            "dy": -8
+            "dx": -14,
+            "dy": -22
           }
         ]
       }
