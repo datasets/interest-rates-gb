@@ -1,5 +1,6 @@
 {
-  "title": "Bank of England Interest Rate",
+  "title": "Bank of England interest rate since 1694",
+  "description": "The Bank of England cut its interest rate to 0.1% in March 2020, the lowest in its 330-year history, four decades after a peak of 17% in 1979. The data records every change to the Bank's official rate since 1694, from the Bank of England.",
   "id": "8d7d4770-e1d1-11db-9f7e-00145101c316",
   "name": "interest-rates-gb",
   "sources": [
@@ -41,17 +42,69 @@
   ],
   "views": [
     {
-      "name": "graph",
-      "resources": [
-        "data"
-      ],
-      "title": "Bank of England Interest Rate",
-      "specType": "simple",
+      "name": "rate-since-1694",
+      "title": "The Bank of England's rate fell to a record low of 0.1% in 2020, 40 years after peaking at 17%",
+      "resourceName": "data",
+      "specType": "plot",
       "spec": {
-        "type": "line",
-        "group": "date",
-        "series": [
-          "rate"
+        "dateFields": [
+          "date"
+        ],
+        "height": 400,
+        "marginLeft": 48,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Interest rate (%)",
+          "domain": [
+            0,
+            18
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "rate",
+            "stroke": "#111827",
+            "curve": "step-after",
+            "sort": "date",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "1979-11-15",
+                "v": 17,
+                "label": "17% in 1979"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": 4
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2020-03-19",
+                "v": 0.1,
+                "label": "0.1% in 2020"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -8
+          }
         ]
       }
     }

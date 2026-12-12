@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/interest-rates-gb"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Interest Rate since 1694 from Bank of England.
+The Bank of England cut its interest rate to 0.1% in March 2020, the lowest in its 330-year history, four decades after a peak of 17% in 1979. The data records every change to the Bank's official rate since 1694, from the Bank of England.
 
 The data is updated monthly by a scheduled GitHub Actions job.
 
