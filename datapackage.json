@@ -5,8 +5,12 @@
   "name": "interest-rates-gb",
   "sources": [
     {
-      "title": "Bank of England Website (originally an xls)",
-      "path": "https://bankofengland.co.uk/statistics/Documents/rates/baserate.xls"
+      "title": "Bank of England: Official Bank Rate history (changes since 1975, read by the monthly refresh)",
+      "path": "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp"
+    },
+    {
+      "title": "Bank of England: Bank Rate spreadsheet (changes since 1694)",
+      "path": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy/baserate.xls"
     }
   ],
   "licenses": [
@@ -44,65 +48,116 @@
     {
       "name": "rate-since-1694",
       "title": "The Bank of England's rate fell to a record low of 0.1% in 2020, 40 years after peaking at 17%",
+      "description": "Bank Rate and its predecessors, percent, drawn as steps: each rate held until the next change.",
       "resourceName": "data",
-      "specType": "plot",
+      "specType": "vega-lite",
       "spec": {
-        "dateFields": [
-          "date"
-        ],
+        "width": "container",
         "height": 400,
-        "marginLeft": 48,
-        "x": {
-          "label": null
-        },
-        "y": {
-          "grid": true,
-          "label": "Interest rate (%)",
-          "domain": [
-            0,
-            18
-          ]
-        },
-        "marks": [
+        "layer": [
           {
-            "type": "line",
-            "x": "date",
-            "y": "rate",
-            "stroke": "#111827",
-            "sort": "date",
-            "tip": true
+            "mark": {
+              "type": "line",
+              "interpolate": "step-after",
+              "color": "#111827",
+              "strokeWidth": 1.3
+            },
+            "encoding": {
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "rate",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    18
+                  ]
+                },
+                "axis": {
+                  "title": "Interest rate (%)"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "date",
+                  "type": "temporal",
+                  "format": "%d %b %Y",
+                  "title": "From"
+                },
+                {
+                  "field": "rate",
+                  "type": "quantitative",
+                  "title": "Rate (%)"
+                }
+              ]
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "date": "1979-11-15",
-                "v": 17,
-                "label": "17% in 1979"
+            "data": {
+              "values": [
+                {
+                  "date": "1979-11-15",
+                  "v": 17,
+                  "label": "17% in 1979"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -6,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "date",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
               }
-            ],
-            "x": "date",
-            "y": "v",
-            "text": "label",
-            "textAnchor": "end",
-            "dx": -6,
-            "dy": 4
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "date": "2020-03-19",
-                "v": 0.1,
-                "label": "0.1% in 2020"
+            "data": {
+              "values": [
+                {
+                  "date": "2004-01-01",
+                  "v": 0.7,
+                  "label": "0.1% in 2020"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "date",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
               }
-            ],
-            "x": "date",
-            "y": "v",
-            "text": "label",
-            "textAnchor": "end",
-            "dx": -14,
-            "dy": -22
+            }
           }
         ]
       }

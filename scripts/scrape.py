@@ -7,37 +7,24 @@ CSV_FILE = "./archive/data.original.csv"
 URL = "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp"
 
 def get_latest_date(csv_file):
-    """Extracts the latest date from the CSV file."""
-    latest_date = None
-    with open(csv_file, 'r', newline='') as file:
-        reader = csv.reader(file)
-        for row in reader:
-            if row[0]:  # Ensure year exists
-                year = int(row[0])
-                month = row[2].strip('"') if len(row) > 2 else "Jan"
-                day = int(row[1]) if len(row) > 1 and row[1] else 1
-                date = datetime.date(year, convert_month_to_int(month), day)
-                if latest_date is None or date > latest_date:
-                    latest_date = date
-    return latest_date
-
-def convert_month_to_int(month_str):
-    """Converts month name to a number."""
-    months = {
-        "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "June": 6,
-        "July": 7, "Aug": 8, "Sep": 9, "Sept": 9, "Oct": 10, "Nov": 11, "Dec": 12
-    }
-    return months.get(month_str, 1)
+    """Date of the last change in the archive file (Year, Day, Month, Rate; every row has its year)."""
+    with open(csv_file, newline='') as file:
+        return max(
+            datetime.datetime.strptime(f"{row['Year']} {row['Month']} {row['Day'] or 1}", "%Y %b %d").date()
+            for row in csv.DictReader(file)
+        )
 
 def scrape_interest_rates(start_date):
     """Scrapes Bank of England interest rate data from the given start date."""
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
+        "User-Agent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"
     }
-    response = requests.get(URL, headers=headers)
+    response = requests.get(URL, headers=headers, timeout=60)
+    response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
 
     new_data = []
+    parsed = 0
     rows = soup.find_all("tr")[1:]  # Skip header row
 
     for row in rows:
@@ -53,33 +40,24 @@ def scrape_interest_rates(start_date):
             date_obj = datetime.datetime.strptime(date_str, "%d %b %y").date()
             rate = float(rate_str.replace("%", ""))  # Convert to decimal
 
+            parsed += 1
             if date_obj > start_date:
-                new_data.append([date_obj.year, date_obj.day, date_obj.strftime("%b"), rate])
+                new_data.append((date_obj, rate))
         except ValueError:
             continue  # Skip invalid rows
 
-    print(new_data)
-    # Sort data in ascending order before returning
-    new_data.sort()
-    
-    return new_data
+    if not parsed:
+        raise RuntimeError("No rates found on the Bank of England page: has its layout changed?")
+
+    # Oldest first, by full date
+    return sorted(new_data)
 
 def append_to_csv(csv_file, data):
-    """Appends new data to CSV file with correct formatting, avoiding triple quotes."""
+    """Appends new changes to the archive file."""
     with open(csv_file, 'a', newline='') as file:
-        writer = csv.writer(file, quoting=csv.QUOTE_NONNUMERIC)  # Ensures correct quoting
-        last_year = None
-
-        for row in data:
-            year, day, month, rate = row
-
-            # If the year is the same as the previous row, leave it blank
-            if last_year == year:
-                writer.writerow(["", day, month, rate])
-            else:
-                writer.writerow([year, day, month, rate])
-                last_year = year  # Update last known year
-
+        writer = csv.writer(file, lineterminator='\n')
+        for date, rate in data:
+            writer.writerow([date.year, date.day, date.strftime("%b"), rate])
 
 
 if __name__ == "__main__":

@@ -6,11 +6,9 @@ The data is updated monthly by a scheduled GitHub Actions job.
 
 ## Data
 
-Data comes from the Bank of England Website www.bankofengland.co.uk.
-Rate is either minimum lending rate, minimum band 1 dealing rate, or repo rate depending on era. 
-Converted by assuming where month or day not given that it was the first of the month (see data.original.csv)
+Data comes from the Bank of England: its [Official Bank Rate history](https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp) for changes since 1975, and its [Bank Rate spreadsheet](https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy/baserate.xls) for everything back to 1694.
 
-Original data in xls format www.bankofengland.co.uk/statistics/Documents/rates/baserate.xls
+There is one row for each change, in date order; the rate holds until the next row. It is the Bank Rate, minimum lending rate, minimum band 1 dealing rate, repo rate or official Bank Rate depending on the era. For early changes where the source gives only a month, the date is the first of that month.
 
 ## Automation
 Up-to-date (auto-updates every month) interest-rate-gb dataset could be found on the datahub.io: https://datahub.io/core/interest-rates-gb
