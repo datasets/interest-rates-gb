@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/interest-rates-gb"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-The Bank of England cut its interest rate to 0.1% in March 2020, the lowest in its 330-year history, four decades after a peak of 17% in 1979. The data records every change to the Bank's official rate since 1694, from the Bank of England.
+The history of the Bank of England's interest rate, also called Bank Rate or the base rate: every change since 1694. It peaked at 17% in 1979 and fell to 0.1% in March 2020, the lowest in the Bank's history of more than 300 years. It climbed to 5.25% in August 2023, came down to 3.75% by December 2025 and was raised to 4% in November 2026. The data comes from the Bank of England.
 
 The data is updated monthly by a scheduled GitHub Actions job.
 
